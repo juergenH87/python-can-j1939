@@ -210,8 +210,8 @@ class Dm1:
     def _receive(self, priority, pgn, sa, timestamp, data):
         if pgn == self._pgn:
             self._data = data
-            self._parse_dm1_receive_data()
-            self._notify_subscribers(sa, timestamp)
+            if self._parse_dm1_receive_data():
+                self._notify_subscribers(sa, timestamp)
 
     def _send(self, cookie):
         # get dm1 data
@@ -292,6 +292,7 @@ class Dm1:
         
             dtc = DTC(dtc=dtc_int)
             self._dtc_dic_list.append( {'spn': dtc.spn, 'fmi': dtc.fmi, 'oc': dtc.oc } )
+        return True
 
     def _notify_subscribers(self, sa, timestamp):
         for callback in self._subscribers:
