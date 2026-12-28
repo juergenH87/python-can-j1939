@@ -94,9 +94,9 @@ class ElectronicControlUnit:
         :param callback:
             The callback to be removed from the timer event list
         """
-        for event in self._timer_events:
-            if event['callback'] == callback:
-                self._timer_events.remove( event )
+        self._timer_events[:] = [
+            event for event in self._timer_events if event['callback'] != callback
+        ]
         self._job_thread_wakeup()
 
     def connect(self, *args, **kwargs):
