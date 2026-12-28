@@ -102,12 +102,13 @@ class DtcLamp:
         data = [0]*2
         for idx, lamp_key in enumerate(self._KEYS):
             # initialize not available lamps
-            if status_dic.get(lamp_key) == None:
-                status_dic[lamp_key] = DtcLamp.OFF
-            elif status_dic[lamp_key] not in self._DATA_LUT:
-                status_dic[lamp_key] = DtcLamp.OFF
+            status = status_dic.get(lamp_key)
+            if status is None:
+                status = DtcLamp.OFF
+            elif status not in self._DATA_LUT:
+                status = DtcLamp.OFF
                 logger.error("Lamp status n/a")
-            lamp, flash = self._DATA_LUT[status_dic[lamp_key]]
+            lamp, flash = self._DATA_LUT[status]
 
             data[0] |= (lamp  << (idx*2))
             data[1] |= (flash << (idx*2))
